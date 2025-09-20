@@ -1,0 +1,41 @@
+[package]
+name = "unified-factory-manager"
+version = "0.1.0"
+edition = "2021"
+authors = ["Luckee DAO Team"]
+description = "Unified Factory Manager: Manages all factory contracts and creates complete decision systems"
+license = "MIT"
+repository = "https://github.com/luckee-dao/unified-factory-manager"
+homepage = "https://luckee-dao.com"
+keywords = ["cosmwasm", "factory", "manager", "dao", "decision", "unified"]
+categories = ["cryptography", "finance"]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+library = []
+default = []
+
+[dependencies]
+cosmwasm-std = "1.5"
+cosmwasm-schema = "1.5"
+cw-storage-plus = "1.1"
+serde = { version = "1.0", default-features = false, features = ["derive"] }
+getrandom = { version = "0.2", features = ["js"] }
+schemars = "0.8"
+thiserror = "1.0"
+cw2 = "1.1"
+sha2 = "0.10"
+
+# 外部依赖
+shared-interfaces = { path = "../shared-interfaces" }
+reward-types = { path = "../reward-types" }
+
+[dev-dependencies]
+cosmwasm-schema = "1.5"
+cw-multi-test = "0.16"
+
+[[bin]]
+name = "schema"
+path = "schema.rs"
